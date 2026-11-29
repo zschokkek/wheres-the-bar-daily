@@ -1,0 +1,328 @@
+[
+  {
+    "id": "mcsorleys",
+    "name": "McSorley’s Old Ale House",
+    "address": "15 East 7th Street",
+    "lat": 40.728822,
+    "lng": -73.989664,
+    "source": "https://mcsorleysoldalehouse.nyc/",
+    "city": "nyc"
+  },
+  {
+    "id": "dead-rabbit",
+    "name": "The Dead Rabbit",
+    "address": "30 Water Street",
+    "lat": 40.703303,
+    "lng": -74.011024,
+    "source": "https://www.thedeadrabbit.com/",
+    "city": "nyc"
+  },
+  {
+    "id": "dutch-kills",
+    "name": "Dutch Kills",
+    "address": "27-24 Jackson Avenue",
+    "lat": 40.747628,
+    "lng": -73.940163,
+    "source": "https://www.dutchkillsbar.com/",
+    "city": "nyc"
+  },
+  {
+    "id": "sunnys",
+    "name": "Sunny’s Bar",
+    "address": "253 Conover Street",
+    "lat": 40.675626,
+    "lng": -74.016798,
+    "source": "https://www.sunnysredhook.com/location/sunnys-bar/",
+    "city": "nyc"
+  },
+  {
+    "id": "bemelmans",
+    "name": "Bemelmans Bar",
+    "address": "35 East 76th Street",
+    "lat": 40.774395,
+    "lng": -73.963005,
+    "source": "https://www.rosewoodhotels.com/en/the-carlyle-new-york/dining/bemelmans-bar",
+    "city": "nyc"
+  },
+  {
+    "id": "attaboy",
+    "name": "Attaboy",
+    "address": "134 Eldridge Street",
+    "lat": 40.718889,
+    "lng": -73.991378,
+    "source": "https://attaboy.us/visit-us",
+    "city": "nyc"
+  },
+  {
+    "id": "petes",
+    "name": "Pete’s Tavern",
+    "address": "129 East 18th Street",
+    "lat": 40.73647,
+    "lng": -73.986635,
+    "source": "https://www.petestavern.com/faqs",
+    "city": "nyc"
+  },
+  {
+    "id": "bronx-beer-hall",
+    "name": "The Bronx Beer Hall",
+    "address": "2344 Arthur Avenue",
+    "lat": 40.854158,
+    "lng": -73.888097,
+    "source": "https://www.thebronxbeerhall.com/",
+    "city": "nyc"
+  },
+  {
+    "id": "brooklyn-social",
+    "name": "Brooklyn Social",
+    "address": "335 Smith Street",
+    "lat": 40.680464,
+    "lng": -73.994479,
+    "source": "https://brooklynsocialbar.com/",
+    "city": "nyc"
+  },
+  {
+    "id": "clover-club",
+    "name": "Clover Club",
+    "address": "210 Smith Street",
+    "lat": 40.684612,
+    "lng": -73.992177,
+    "source": "https://www.cloverclubny.com/",
+    "city": "nyc"
+  },
+  {
+    "id": "flagship",
+    "name": "Flagship Brewing Co.",
+    "address": "40 Minthorne Street",
+    "lat": 40.6369,
+    "lng": -74.07582,
+    "source": "https://flagshipbrewery.nyc/",
+    "city": "nyc"
+  },
+  {
+    "id": "maison-premiere",
+    "name": "Maison Premiere",
+    "address": "298 Bedford Avenue",
+    "lat": 40.714268,
+    "lng": -73.961653,
+    "source": "https://maisonpremiere.com/",
+    "city": "nyc"
+  },
+  {
+    "id": "ear-inn",
+    "name": "The Ear Inn",
+    "address": "326 Spring Street",
+    "lat": 40.725851,
+    "lng": -74.009497,
+    "source": "https://earinn.com/about",
+    "city": "nyc"
+  },
+  {
+    "id": "white-horse",
+    "name": "White Horse Tavern",
+    "address": "567 Hudson Street",
+    "lat": 40.735696,
+    "lng": -74.006185,
+    "source": "https://www.whitehorsetavern1880.com/contact",
+    "city": "nyc"
+  },
+  {
+    "id": "fraunces",
+    "name": "Fraunces Tavern",
+    "address": "54 Pearl Street",
+    "lat": 40.70338,
+    "lng": -74.011332,
+    "source": "https://frauncestavern.com/",
+    "city": "nyc"
+  },
+  {
+    "id": "bohemian",
+    "name": "Bohemian Hall",
+    "address": "29-19 24th Avenue",
+    "lat": 40.77274,
+    "lng": -73.915718,
+    "source": "https://www.bohemianhall.com/directions",
+    "city": "nyc"
+  },
+  {
+    "id": "radegast",
+    "name": "Radegast Hall",
+    "address": "113 North 3rd Street",
+    "lat": 40.716671,
+    "lng": -73.961386,
+    "source": "https://radegasthall.com/hours-location/",
+    "city": "nyc"
+  },
+  {
+    "id": "threes",
+    "name": "Threes Brewing",
+    "address": "333 Douglass Street",
+    "lat": 40.679729,
+    "lng": -73.982166,
+    "source": "https://threesbrewing.com/pages/faq",
+    "city": "nyc"
+  },
+  {
+    "id": "long-island-bar",
+    "name": "The Long Island Bar",
+    "address": "110 Atlantic Avenue",
+    "lat": 40.690562,
+    "lng": -73.996488,
+    "source": "https://www.thelongislandbar.com/",
+    "city": "nyc"
+  },
+  {
+    "id": "double-chicken",
+    "name": "Double Chicken Please",
+    "address": "115 Allen Street",
+    "lat": 40.719621,
+    "lng": -73.990611,
+    "source": "https://doublechickenplease.com/",
+    "city": "nyc"
+  },
+  {
+    "id": "superbueno",
+    "name": "Superbueno",
+    "address": "13 1st Avenue",
+    "lat": 40.723497,
+    "lng": -73.988643,
+    "source": "https://www.superbuenonyc.com/",
+    "city": "nyc"
+  },
+  {
+    "id": "dante",
+    "name": "Dante",
+    "address": "79–81 Macdougal Street",
+    "lat": 40.728838,
+    "lng": -74.00173,
+    "source": "https://www.dante-nyc.com/location/dante-nyc/",
+    "city": "nyc"
+  },
+  {
+    "id": "dante-west",
+    "name": "Dante West Village",
+    "address": "551 Hudson Street",
+    "lat": 40.735255,
+    "lng": -74.006307,
+    "source": "https://www.dante-nyc.com/location/dante-nyc/",
+    "city": "nyc"
+  },
+  {
+    "id": "death-co",
+    "name": "Death & Co",
+    "address": "433 East 6th Street",
+    "lat": 40.725944,
+    "lng": -73.984657,
+    "source": "https://www.deathandcompany.com/",
+    "city": "nyc"
+  },
+  {
+    "id": "bell-in-hand",
+    "name": "The Bell in Hand",
+    "address": "45 Union Street",
+    "zip": "02108",
+    "source": "https://www.thebellinhand.com/contact",
+    "lat": 42.361369465147,
+    "lng": -71.05702202147,
+    "city": "boston"
+  },
+  {
+    "id": "jj-foleys",
+    "name": "J.J. Foley’s Cafe",
+    "address": "117 East Berkeley Street",
+    "zip": "02118",
+    "source": "https://www.jjfoleyscafe.com/",
+    "lat": 42.343685976557,
+    "lng": -71.065257133746,
+    "city": "boston"
+  },
+  {
+    "id": "wallys",
+    "name": "Wally’s Café",
+    "address": "427 Massachusetts Avenue",
+    "zip": "02118",
+    "source": "https://wallyscafe.com/",
+    "lat": 42.341465024143,
+    "lng": -71.083221858429,
+    "city": "boston"
+  },
+  {
+    "id": "biddy-earlys",
+    "name": "Biddy Early’s",
+    "address": "141 Pearl Street",
+    "zip": "02110",
+    "source": "https://www.biddyearlysboston.com/",
+    "lat": 42.354879505324,
+    "lng": -71.053774399081,
+    "city": "boston"
+  },
+  {
+    "id": "sullivans",
+    "name": "Sullivan’s Tap",
+    "address": "168 Canal Street",
+    "zip": "02114",
+    "source": "https://www.sullivanstapboston.com/",
+    "lat": 42.365253713147,
+    "lng": -71.06102022751,
+    "city": "boston"
+  },
+  {
+    "id": "tam",
+    "name": "The Tam",
+    "address": "222 Tremont Street",
+    "zip": "02116",
+    "source": "https://www.thetamboston.com/",
+    "lat": 42.351376865368,
+    "lng": -71.064746865615,
+    "city": "boston"
+  },
+  {
+    "id": "bukowski",
+    "name": "Bukowski Tavern",
+    "address": "50 Dalton Street",
+    "zip": "02115",
+    "source": "https://bukowski-tavern.com/location/",
+    "lat": 42.346770143392,
+    "lng": -71.085130666468,
+    "city": "boston"
+  },
+  {
+    "id": "black-rose",
+    "name": "The Black Rose",
+    "address": "160 State Street",
+    "zip": "02109",
+    "source": "https://www.blackroseboston.com/about/",
+    "lat": 42.359349694286,
+    "lng": -71.054043675743,
+    "city": "boston"
+  },
+  {
+    "id": "beantown",
+    "name": "Beantown Pub",
+    "address": "100 Tremont Street",
+    "zip": "02108",
+    "source": "https://www.beantownpub.com/contact",
+    "lat": 42.357285750867,
+    "lng": -71.061058757075,
+    "city": "boston"
+  },
+  {
+    "id": "banshee",
+    "name": "The Banshee",
+    "address": "934 Dorchester Avenue",
+    "zip": "02125",
+    "source": "https://www.bansheeboston.com/",
+    "lat": 42.318904339218,
+    "lng": -71.056651097366,
+    "city": "boston"
+  },
+  {
+    "id": "warren",
+    "name": "The Warren Tavern",
+    "address": "2 Pleasant Street",
+    "zip": "02129",
+    "source": "https://www.warrentavern.com/",
+    "lat": 42.374018837287,
+    "lng": -71.063228487936,
+    "city": "boston"
+  }
+]
