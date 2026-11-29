@@ -1,1 +1,1 @@
-{"name":"wheres-the-bar","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node --test core.test.mjs hold.test.mjs"}}
+{"name":"wheres-the-bar","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node --test core.test.mjs hold.test.mjs share.test.mjs"}}

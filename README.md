@@ -26,6 +26,8 @@ Daily selection uses a versioned city/date seed and a stable ordering of bar IDs
 
 Hold the left mouse button (or a finger) still on the map for 650 ms to place and submit a guess. A short click only places a pin; dragging pans without guessing. The Guess button remains available.
 
+After five rounds, Copy score copies the city, challenge date, weighted total, five round-color squares, and a link to play. It never includes the bar names or locations. Supported devices also show a Share button for the native share sheet. If clipboard access is blocked, selectable score text appears instead.
+
 ## Data and map
 
 24 NYC bars and 11 Boston bars. Addresses checked against venue websites on November 28, 2026. NYC coordinates come from NYC Planning GeoSearch; Boston coordinates come from the US Census geocoder. The 100-meter scoring allowance accounts for address interpolation and building entrances. Each revealed address links to the venue source.
@@ -35,7 +37,7 @@ Map data © OpenStreetMap contributors, rendered with Leaflet 1.9.4, MapLibre GL
 ## Test
 
 ```sh
-node --test core.test.mjs hold.test.mjs
+npm test
 ```
 
 ## Hosting

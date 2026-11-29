@@ -55,7 +55,13 @@
       <div class="final-score" id="final-score">0</div><p class="out-of">OUT OF 1,000</p>
       <p id="verdict" class="verdict"></p>
       <div id="results-list" class="results-list"></div>
-      <button type="button" id="close-results" class="primary">Done</button>
+      <div class="share-actions">
+        <button type="button" id="copy-score" class="primary">Copy score</button>
+        <button type="button" id="share-score" class="secondary" hidden>Share</button>
+      </div>
+      <p id="share-status" class="share-status" role="status"></p>
+      <div id="share-fallback" hidden><label for="share-text">Your score</label><textarea id="share-text" readonly rows="5" spellcheck="false"></textarea></div>
+      <button type="button" id="close-results" class="secondary">Done</button>
       <button type="button" id="other-city" class="secondary">Try Boston</button>
       <p class="receipt-foot">New bars at midnight Eastern.</p>
     </div>

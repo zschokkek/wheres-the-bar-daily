@@ -1,5 +1,6 @@
 import { ROUNDS,ROUND_WEIGHTS,MAX_SCORE,weightedPoints,totalPoints,distanceMeters,scoreForDistance,dailyBars,dailyDate,dailyDateLabel,nextDailyReset,distanceLabel } from './core.mjs';
 import { HOLD_MS,createHoldGesture } from './hold.mjs';
+import { scoreShareText } from './share.mjs';
 
 const $=s=>document.querySelector(s);
 const cities={
@@ -120,7 +121,29 @@ function showResults(){
   $('.receipt-top').textContent=`${cities[state.city].short} · ${dailyDateLabel(state.date)}`;
   $('#close-results').textContent='Done';
   $('#other-city').textContent=state.city==='nyc'?'Try Boston':'Try NYC';
+  $('#share-score').hidden=typeof navigator.share!=='function';
+  $('#share-status').textContent='';$('#share-fallback').hidden=true;
   if(!$('#results-dialog').open)$('#results-dialog').showModal();
+}
+async function copyScore(){
+  const text=scoreShareText(state,location.href);if(!text)return;
+  const button=$('#copy-score');button.disabled=true;
+  $('#share-status').textContent='';$('#share-fallback').hidden=true;
+  try{
+    await navigator.clipboard.writeText(text);
+    $('#share-status').textContent='Copied! Paste it into your group chat.';
+  }catch{
+    $('#share-status').textContent='Select and copy your score below.';
+    $('#share-text').value=text;$('#share-fallback').hidden=false;
+    $('#share-text').focus();$('#share-text').select();
+  }finally{button.disabled=false;}
+}
+async function shareScore(){
+  const text=scoreShareText(state,location.href);if(!text)return;
+  const button=$('#share-score');button.disabled=true;$('#share-status').textContent='';
+  try{await navigator.share({title:'Where’s the bar?',text});}
+  catch(error){if(error.name!=='AbortError')$('#share-status').textContent='Sharing is unavailable here. Use Copy score instead.';}
+  finally{button.disabled=false;}
 }
 function start(city){
   holdGesture?.cancel();
@@ -201,6 +224,8 @@ async function init(){
   $('#retry-map').addEventListener('click',()=>{location.reload();});
   $('#guess-button').addEventListener('click',commit);
   $('#close-results').addEventListener('click',()=>$('#results-dialog').close());
+  $('#copy-score').addEventListener('click',copyScore);
+  $('#share-score').addEventListener('click',shareScore);
   $('#other-city').addEventListener('click',()=>start(state.city==='nyc'?'boston':'nyc'));
   document.querySelectorAll('[data-city]').forEach(b=>b.addEventListener('click',()=>{if(state.city!==b.dataset.city)start(b.dataset.city);}));
   new ResizeObserver(()=>map.invalidateSize({pan:false})).observe($('#map'));
