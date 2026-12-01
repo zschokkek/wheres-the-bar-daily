@@ -23,10 +23,15 @@ export function distanceMeters(a,b){
   const h=Math.sin(dlat/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dlng/2)**2;
   return 6371000*2*Math.atan2(Math.sqrt(Math.min(1,h)),Math.sqrt(Math.max(0,1-h)));
 }
-export function scoreForDistance(distance){return Math.round(100*Math.exp(-Math.max(0,distance-100)/1600));}
+export const SCORING_UPDATE_DATE='2026-12-01';
+export function scoreForDistance(distance,date=dailyDate()){
+  // Keep the rules fixed for a daily challenge, including saved attempts.
+  const decayMeters=date>=SCORING_UPDATE_DATE?800:1600;
+  return Math.round(100*Math.exp(-Math.max(0,distance-100)/decayMeters));
+}
 export function dailyBars(bars,city,date=dailyDate()){
   // Stable IDs and a city/date seed make the order identical on every device.
-  const pool=bars.filter(b=>b.city===city).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+  const pool=bars.filter(b=>b.city===city&&(!b.availableFrom||b.availableFrom<=date)).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
   let seed=2166136261;
   for(const char of `daily-v1|${city}|${date}`)seed=Math.imul(seed^char.charCodeAt(0),16777619);
   const random=()=>{

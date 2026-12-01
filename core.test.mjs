@@ -53,3 +53,31 @@ test('all bars have unique IDs, sourced addresses, and coordinates in their city
  for(const b of bars){assert.ok(b.address&&b.source.startsWith('https://'));assert.ok(Number.isFinite(b.lat)&&Number.isFinite(b.lng));
  if(b.city==='nyc'){assert.ok(b.lat>40.5&&b.lat<40.92&&b.lng>-74.25&&b.lng<-73.7);}else{assert.ok(b.lat>42.25&&b.lat<42.41&&b.lng>-71.2&&b.lng<-70.98);}}
 });
+
+test('new curve rewards precise guesses and drops twice as quickly after the rollout',()=>{
+ const date='2026-12-01';
+ for(const [distance,expected] of [[0,100],[100,100],[500,61],[1000,32],[2000,9],[5000,0]])assert.equal(scoreForDistance(distance,date),expected);
+ let previous=100;
+ for(let distance=0;distance<=10000;distance+=10){
+  const score=scoreForDistance(distance,date);
+  assert.ok(Number.isInteger(score)&&score>=0&&score<=100&&score<=previous);
+  previous=score;
+ }
+ assert.equal(scoreForDistance(500,'2026-11-30'),78);
+ assert.equal(scoreForDistance(1000,'2026-11-30'),57);
+});
+test('Boston expansion preserves earlier challenges and includes both new municipalities',()=>{
+ const previousCatalog=bars.filter(b=>!b.availableFrom);
+ for(const city of ['nyc','boston'])assert.deepEqual(dailyBars(bars,city,'2026-11-30'),dailyBars(previousCatalog,city,'2026-11-30'));
+ const additions=bars.filter(b=>b.availableFrom);
+ assert.equal(additions.filter(b=>b.municipality==='Cambridge').length,4);
+ assert.equal(additions.filter(b=>b.municipality==='Somerville').length,4);
+ assert.ok(additions.every(b=>b.city==='boston'&&b.geocodeSource.startsWith('https://geocoding.geo.census.gov/')));
+ const selected=new Set();
+ for(let i=0;i<365;i++){
+  const date=new Date(Date.UTC(2026,11,1+i)).toISOString().slice(0,10);
+  const ids=dailyBars(bars,'boston',date);assert.equal(ids.length,5);assert.equal(new Set(ids).size,5);
+  ids.forEach(id=>selected.add(id));
+ }
+ assert.ok(additions.every(b=>selected.has(b.id)));
+});

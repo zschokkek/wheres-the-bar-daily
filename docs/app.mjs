@@ -6,8 +6,8 @@ const $=s=>document.querySelector(s);
 const cities={
   nyc:{name:'NEW YORK CITY',short:'NYC',view:[[40.625,-74.10],[40.865,-73.86]],bounds:[[40.46,-74.3],[40.94,-73.68]],minZoom:10,
     labels:[[40.79,-73.965,'MANHATTAN',1],[40.675,-73.943,'BROOKLYN',1],[40.753,-73.856,'QUEENS',1],[40.851,-73.889,'THE BRONX',1],[40.62,-74.096,'STATEN ISLAND',1],[40.729,-74.003,'WEST VILLAGE'],[40.725,-73.982,'EAST VILLAGE'],[40.715,-73.987,'LOWER EAST SIDE'],[40.707,-74.01,'FINANCIAL DISTRICT'],[40.74,-73.991,'FLATIRON'],[40.762,-73.976,'MIDTOWN'],[40.766,-73.955,'UPPER EAST SIDE'],[40.719,-73.955,'WILLIAMSBURG'],[40.747,-73.94,'LONG ISLAND CITY'],[40.77,-73.917,'ASTORIA'],[40.674,-74.012,'RED HOOK'],[40.685,-73.993,'COBBLE HILL']]},
-  boston:{name:'BOSTON',short:'BOSTON',view:[[42.306,-71.103],[42.385,-71.037]],bounds:[[42.23,-71.22],[42.44,-70.92]],minZoom:11,
-    labels:[[42.365,-71.111,'CAMBRIDGE',1],[42.357,-71.06,'BOSTON',1],[42.337,-71.047,'SOUTH BOSTON',1],[42.314,-71.065,'DORCHESTER',1],[42.377,-71.065,'CHARLESTOWN',1],[42.366,-71.053,'NORTH END'],[42.359,-71.07,'BEACON HILL'],[42.349,-71.083,'BACK BAY'],[42.341,-71.069,'SOUTH END'],[42.346,-71.101,'FENWAY'],[42.351,-71.06,'CHINATOWN'],[42.352,-71.043,'SEAPORT'],[42.357,-71.054,'FINANCIAL DISTRICT']]}
+  boston:{name:'BOSTON AREA',short:'BOSTON',view:[[42.306,-71.15],[42.408,-71.025]],bounds:[[42.23,-71.22],[42.44,-70.92]],minZoom:10,
+    labels:[[42.372,-71.125,'CAMBRIDGE',1],[42.39,-71.099,'SOMERVILLE',1],[42.357,-71.06,'BOSTON',1],[42.337,-71.047,'SOUTH BOSTON',1],[42.314,-71.065,'DORCHESTER',1],[42.377,-71.065,'CHARLESTOWN',1],[42.373,-71.119,'HARVARD SQUARE'],[42.365,-71.104,'CENTRAL SQUARE'],[42.362,-71.086,'KENDALL SQUARE'],[42.374,-71.101,'INMAN SQUARE'],[42.389,-71.119,'PORTER SQUARE'],[42.396,-71.122,'DAVIS SQUARE'],[42.379,-71.095,'UNION SQUARE'],[42.397,-71.104,'MAGOUN SQUARE'],[42.366,-71.053,'NORTH END'],[42.359,-71.07,'BEACON HILL'],[42.349,-71.083,'BACK BAY'],[42.341,-71.069,'SOUTH END'],[42.346,-71.101,'FENWAY'],[42.351,-71.06,'CHINATOWN'],[42.352,-71.043,'SEAPORT'],[42.357,-71.054,'FINANCIAL DISTRICT']]}
 };
 let bars=[],byId,map,tiles,labelsLayer,guessMarker,answerMarker,answerLine,state;
 const storagePrefix='wheres-the-bar:daily:v2';
@@ -34,7 +34,7 @@ function readState(city,date=dailyDate()){
     if(!Number.isInteger(s.round)||s.round<0||s.round>=ROUNDS||!['guess','result','finished'].includes(s.phase)||!Array.isArray(s.results))return null;
     if(s.results.length!==(s.phase==='guess'?s.round:s.round+1)||s.results.some(r=>!validPoint(r.guess))||(s.guess&&!validPoint(s.guess)))return null;
     if(s.phase==='finished'&&s.results.length!==ROUNDS)return null;
-    s.results=s.results.map((r,i)=>{const distance=distanceMeters(r.guess,byId.get(s.ids[i]));return {guess:r.guess,distance,score:scoreForDistance(distance)};});
+    s.results=s.results.map((r,i)=>{const distance=distanceMeters(r.guess,byId.get(s.ids[i]));return {guess:r.guess,distance,score:scoreForDistance(distance,s.date)};});
     return s;
   }catch{return null;}
 }
@@ -112,7 +112,7 @@ function commit(){
   }
   if(!state.guess)return;
   const bar=byId.get(state.ids[state.round]);const distance=distanceMeters(state.guess,bar);
-  state.results.push({guess:{...state.guess},distance,score:scoreForDistance(distance)});state.phase='result';save();render();drawResult();
+  state.results.push({guess:{...state.guess},distance,score:scoreForDistance(distance,state.date)});state.phase='result';save();render();drawResult();
 }
 function showResults(){
   const score=total();
