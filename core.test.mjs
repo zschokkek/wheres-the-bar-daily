@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {distanceMeters,scoreForDistance,dailyBars,dailyDate,nextDailyReset,ROUNDS,ROUND_WEIGHTS,totalPoints,weightedPoints} from './docs/core.mjs';
+import {distanceMeters,scoreForDistance,dailyBars,dailyDate,nextDailyReset,ROUNDS,ROUND_WEIGHTS,totalPoints,weightedPoints,ROTATION_START_DATE} from './docs/core.mjs';
 const bars=JSON.parse(await readFile(new URL('./docs/bars.json',import.meta.url)));
 test('great-circle distance agrees with independent city distance and is symmetric',()=>{
  const ny={lat:40.7128,lng:-74.006},bos={lat:42.3601,lng:-71.0589};
@@ -69,7 +69,7 @@ test('new curve rewards precise guesses and drops twice as quickly after the rol
 test('Boston expansion preserves earlier challenges and includes both new municipalities',()=>{
  const previousCatalog=bars.filter(b=>!b.availableFrom);
  for(const city of ['nyc','boston'])assert.deepEqual(dailyBars(bars,city,'2026-11-30'),dailyBars(previousCatalog,city,'2026-11-30'));
- const additions=bars.filter(b=>b.availableFrom);
+ const additions=bars.filter(b=>b.availableFrom==='2026-12-01');
  assert.equal(additions.filter(b=>b.municipality==='Cambridge').length,4);
  assert.equal(additions.filter(b=>b.municipality==='Somerville').length,4);
  assert.ok(additions.every(b=>b.city==='boston'&&b.geocodeSource.startsWith('https://geocoding.geo.census.gov/')));
@@ -80,4 +80,43 @@ test('Boston expansion preserves earlier challenges and includes both new munici
   ids.forEach(id=>selected.add(id));
  }
  assert.ok(additions.every(b=>selected.has(b.id)));
+});
+
+const dateAfter=(start,days)=>new Date(Date.parse(`${start}T00:00:00Z`)+days*86400000).toISOString().slice(0,10);
+test('each expanded city has 100 unique sourced bars and restaurants',()=>{
+ for(const city of ['nyc','boston']){
+  const places=bars.filter(b=>b.city===city);
+  assert.equal(places.length,100);
+  assert.equal(new Set(places.map(b=>b.name.toLowerCase())).size,100);
+  assert.equal(new Set(places.map(b=>`${b.lat},${b.lng}`)).size,100);
+  for(const kind of ['bar','restaurant'])assert.ok(places.filter(b=>b.kind===kind).length>=30);
+  assert.ok(places.every(b=>b.kind==='bar'||b.kind==='restaurant'));
+ }
+ const counts=Object.fromEntries(['Boston','Cambridge','Somerville','Brookline'].map(city=>[city,bars.filter(b=>b.municipality===city).length]));
+ assert.deepEqual(counts,{Boston:40,Cambridge:25,Somerville:20,Brookline:15});
+ assert.ok(!bars.some(b=>/cheers/i.test(b.name)));
+});
+test('the expanded deck preserves every challenge before its launch',()=>{
+ const beforeExpansion=bars.filter(b=>b.availableFrom!==ROTATION_START_DATE);
+ for(const city of ['nyc','boston'])for(let day=0;day<5;day++){
+  const date=dateAfter('2026-11-28',day);
+  assert.deepEqual(dailyBars(bars,city,date),dailyBars(beforeExpansion,city,date));
+ }
+});
+test('every rolling 20-day window contains all 100 places without a repeat',()=>{
+ for(const city of ['nyc','boston']){
+  const days=Array.from({length:400},(_,day)=>dailyBars(bars,city,dateAfter(ROTATION_START_DATE,day)));
+  for(let start=0;start<=days.length-20;start++){
+   const ids=days.slice(start,start+20).flat();
+   assert.equal(ids.length,100);
+   assert.equal(new Set(ids).size,100,`${city}, window ${start}`);
+  }
+  assert.deepEqual(days[0],days[20]);
+ }
+});
+test('the shared deck stays deterministic across loads, input ordering, years, and DST',()=>{
+ for(const city of ['nyc','boston'])for(const date of ['2026-12-03','2026-12-31','2027-01-01','2027-03-14','2027-11-07']){
+  assert.deepEqual(dailyBars(bars,city,date),dailyBars([...bars].reverse(),city,date));
+  assert.notDeepEqual(dailyBars(bars,city,date),dailyBars(bars,city,dateAfter(date,1)));
+ }
 });

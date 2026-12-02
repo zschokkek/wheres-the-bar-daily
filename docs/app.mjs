@@ -4,10 +4,10 @@ import { scoreShareText } from './share.mjs';
 
 const $=s=>document.querySelector(s);
 const cities={
-  nyc:{name:'NEW YORK CITY',short:'NYC',view:[[40.625,-74.10],[40.865,-73.86]],bounds:[[40.46,-74.3],[40.94,-73.68]],minZoom:10,
+  nyc:{name:'NEW YORK CITY',short:'NYC',view:[[40.53,-74.16],[40.865,-73.76]],bounds:[[40.46,-74.3],[40.94,-73.68]],minZoom:10,
     labels:[[40.79,-73.965,'MANHATTAN',1],[40.675,-73.943,'BROOKLYN',1],[40.753,-73.856,'QUEENS',1],[40.851,-73.889,'THE BRONX',1],[40.62,-74.096,'STATEN ISLAND',1],[40.729,-74.003,'WEST VILLAGE'],[40.725,-73.982,'EAST VILLAGE'],[40.715,-73.987,'LOWER EAST SIDE'],[40.707,-74.01,'FINANCIAL DISTRICT'],[40.74,-73.991,'FLATIRON'],[40.762,-73.976,'MIDTOWN'],[40.766,-73.955,'UPPER EAST SIDE'],[40.719,-73.955,'WILLIAMSBURG'],[40.747,-73.94,'LONG ISLAND CITY'],[40.77,-73.917,'ASTORIA'],[40.674,-74.012,'RED HOOK'],[40.685,-73.993,'COBBLE HILL']]},
-  boston:{name:'BOSTON AREA',short:'BOSTON',view:[[42.306,-71.15],[42.408,-71.025]],bounds:[[42.23,-71.22],[42.44,-70.92]],minZoom:10,
-    labels:[[42.372,-71.125,'CAMBRIDGE',1],[42.39,-71.099,'SOMERVILLE',1],[42.357,-71.06,'BOSTON',1],[42.337,-71.047,'SOUTH BOSTON',1],[42.314,-71.065,'DORCHESTER',1],[42.377,-71.065,'CHARLESTOWN',1],[42.373,-71.119,'HARVARD SQUARE'],[42.365,-71.104,'CENTRAL SQUARE'],[42.362,-71.086,'KENDALL SQUARE'],[42.374,-71.101,'INMAN SQUARE'],[42.389,-71.119,'PORTER SQUARE'],[42.396,-71.122,'DAVIS SQUARE'],[42.379,-71.095,'UNION SQUARE'],[42.397,-71.104,'MAGOUN SQUARE'],[42.366,-71.053,'NORTH END'],[42.359,-71.07,'BEACON HILL'],[42.349,-71.083,'BACK BAY'],[42.341,-71.069,'SOUTH END'],[42.346,-71.101,'FENWAY'],[42.351,-71.06,'CHINATOWN'],[42.352,-71.043,'SEAPORT'],[42.357,-71.054,'FINANCIAL DISTRICT']]}
+  boston:{name:'BOSTON AREA',short:'BOSTON',view:[[42.298,-71.17],[42.408,-71.025]],bounds:[[42.23,-71.22],[42.44,-70.92]],minZoom:10,
+    labels:[[42.372,-71.125,'CAMBRIDGE',1],[42.39,-71.099,'SOMERVILLE',1],[42.332,-71.135,'BROOKLINE',1],[42.357,-71.06,'BOSTON',1],[42.337,-71.047,'SOUTH BOSTON',1],[42.314,-71.065,'DORCHESTER',1],[42.377,-71.065,'CHARLESTOWN',1],[42.342,-71.122,'COOLIDGE CORNER'],[42.333,-71.119,'BROOKLINE VILLAGE'],[42.34,-71.137,'WASHINGTON SQUARE'],[42.373,-71.119,'HARVARD SQUARE'],[42.365,-71.104,'CENTRAL SQUARE'],[42.362,-71.086,'KENDALL SQUARE'],[42.374,-71.101,'INMAN SQUARE'],[42.389,-71.119,'PORTER SQUARE'],[42.396,-71.122,'DAVIS SQUARE'],[42.379,-71.095,'UNION SQUARE'],[42.397,-71.104,'MAGOUN SQUARE'],[42.366,-71.053,'NORTH END'],[42.359,-71.07,'BEACON HILL'],[42.349,-71.083,'BACK BAY'],[42.341,-71.069,'SOUTH END'],[42.346,-71.101,'FENWAY'],[42.351,-71.06,'CHINATOWN'],[42.352,-71.043,'SEAPORT'],[42.357,-71.054,'FINANCIAL DISTRICT']]}
 };
 let bars=[],byId,map,tiles,labelsLayer,guessMarker,answerMarker,answerLine,state;
 const storagePrefix='wheres-the-bar:daily:v2';
@@ -73,13 +73,13 @@ function drawResult(fit=true){
   clearPins();const bar=byId.get(state.ids[state.round]),result=state.results[state.round];
   drawGuess(result.guess,false);
   answerLine=L.polyline([result.guess,[bar.lat,bar.lng]],{color:'#2563eb',weight:2,dashArray:'7 9',opacity:.85,interactive:false}).addTo(map);
-  answerMarker=L.marker([bar.lat,bar.lng],{icon:pinIcon('answer'),title:bar.name,alt:'Actual bar location'}).addTo(map).bindTooltip('ACTUALLY HERE',{permanent:true,direction:'top',className:'pin-label',offset:[0,-1]});
+  answerMarker=L.marker([bar.lat,bar.lng],{icon:pinIcon('answer'),title:bar.name,alt:'Actual location'}).addTo(map).bindTooltip('ACTUALLY HERE',{permanent:true,direction:'top',className:'pin-label',offset:[0,-1]});
   if(fit)map.fitBounds(L.latLngBounds([result.guess,[bar.lat,bar.lng]]),{paddingTopLeft:[65,95],paddingBottomRight:[65,85],maxZoom:16,animate:!reduced,duration:.4});
 }
 function render(){
   const bar=byId.get(state.ids[state.round]);const result=state.phase!=='guess';
   document.title=`Where’s the bar? — ${cities[state.city].short}`;
-  $('#daily-label').textContent=`Daily · ${dailyDateLabel(state.date)}`;
+  $('#daily-label').textContent=`Daily · ${dailyDateLabel(state.date)} · Bars + food`;
   document.querySelectorAll('[data-city]').forEach(b=>{b.classList.toggle('selected',b.dataset.city===state.city);b.setAttribute('aria-pressed',String(b.dataset.city===state.city));});
   $('#city-label').textContent=cities[state.city].name;
   $('#round-label').textContent=`ROUND ${state.round+1} OF ${ROUNDS} · ×${ROUND_WEIGHTS[state.round]}`;
@@ -88,14 +88,14 @@ function render(){
   $('#bar-name').textContent=bar.name;
   $('.prompt-intro').textContent=result?'that was':'okay, where’s';
   $('.big-question').hidden=result;
-  $('#round-instruction').textContent=result?'Blue is your guess. Green is the bar.':'Click to place a pin, or hold to guess.';
+  $('#round-instruction').textContent=result?'Blue is your guess. Green is the answer.':'Click to place a pin, or hold to guess.';
   $('#map-tip').hidden=result||!!state.guess;
   $('#map-legend').hidden=!result;
   const button=$('#guess-button');
   if(result){
     const r=state.results[state.round];
     $('#action-copy').innerHTML=`<strong>${distanceLabel(r.distance)} away<span class="points">${r.score}/100 ×${ROUND_WEIGHTS[state.round]} = ${weightedPoints(r.score,state.round)} pts</span></strong><span><a class="address-link" href="${escapeHTML(bar.source)}" target="_blank" rel="noopener noreferrer">${escapeHTML(bar.address)}</a></span>`;
-    button.disabled=false;button.textContent=state.round===ROUNDS-1?'See results':'Next bar';
+    button.disabled=false;button.textContent=state.round===ROUNDS-1?'See results':'Next place';
   }else{
     $('#action-copy').innerHTML=state.guess?'<strong>Pin placed.</strong><span>Hold the map or press Guess to submit.</span>':'<strong>Where is it?</strong><span>Zoom in, then click or hold the map.</span>';
     button.disabled=!state.guess;button.textContent='Guess';
@@ -204,7 +204,7 @@ function installHoldToGuess(){
   map.on('movestart zoomstart dragstart',holdGesture.cancel);
 }
 async function init(){
-  const response=await fetch('./bars.json');if(!response.ok)throw new Error('Bar list unavailable');
+  const response=await fetch('./bars.json');if(!response.ok)throw new Error('Place list unavailable');
   bars=await response.json();byId=new Map(bars.map(b=>[b.id,b]));
   const city=new URLSearchParams(location.search).get('city')==='boston'?'boston':'nyc';state=readState(city)||fresh(city);
   if(!window.L)throw new Error('Map library unavailable');

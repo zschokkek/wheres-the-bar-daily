@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="A daily bar guessing game for NYC and Boston. Everyone gets the same five bars each day. Resets at midnight Eastern.">
+  <meta name="description" content="A daily bar and restaurant guessing game for NYC and the Boston area. 100 places per city, five rounds a day, and no repeats for 20 days.">
   <title>Where’s the bar? — NYC + Boston</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/leaflet.css">
@@ -23,22 +23,22 @@
     </div>
     <nav class="city-switch" aria-label="Choose your city">
       <button type="button" data-city="nyc" class="selected" aria-pressed="true">NYC</button>
-      <button type="button" data-city="boston" aria-pressed="false" title="Boston, Cambridge &amp; Somerville">BOSTON</button>
+      <button type="button" data-city="boston" aria-pressed="false" title="Boston, Cambridge, Somerville &amp; Brookline">BOSTON</button>
     </nav>
     <div class="scoreboard"><span>TOTAL SCORE</span><strong id="total-score">0<span> / 1,000</span></strong></div>
   </header>
   <main class="game">
     <section class="prompt" aria-label="Current round">
       <div class="round-meta"><span id="round-label">ROUND 1 OF 5</span><div id="progress" class="progress" aria-label="Round progress"></div></div>
-      <div class="bar-prompt"><span class="prompt-intro">okay, where’s</span><h1 id="bar-name">Finding a bar…</h1><span class="big-question" aria-hidden="true">?</span></div>
+      <div class="bar-prompt"><span class="prompt-intro">okay, where’s</span><h1 id="bar-name">Finding a place…</h1><span class="big-question" aria-hidden="true">?</span></div>
       <p id="round-instruction">Click to place a pin, or hold to guess.</p>
     </section>
-    <section class="map-frame" aria-label="Guess the bar’s location">
-      <div id="map" role="application" aria-label="Interactive bar guessing map. Use arrow keys to pan, plus or minus to zoom, and Enter to place a pin at the center." tabindex="0"></div>
+    <section class="map-frame" aria-label="Guess the location">
+      <div id="map" role="application" aria-label="Interactive location guessing map. Use arrow keys to pan, plus or minus to zoom, and Enter to place a pin at the center." tabindex="0"></div>
       <div id="hold-indicator" class="hold-indicator" hidden aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="hold-track" cx="22" cy="22" r="18"/><circle class="hold-progress" cx="22" cy="22" r="18" pathLength="100"/></svg></div>
       <div class="map-badge"><span class="map-dot"></span><span id="city-label">NEW YORK CITY</span></div>
       <button type="button" id="reset-map" class="map-home" aria-label="Show the whole city" title="Show the whole city"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg></button>
-      <div class="map-legend" id="map-legend" hidden><span><i class="guess-dot"></i>Your guess</span><span><i class="actual-dot"></i>The actual bar</span></div>
+      <div class="map-legend" id="map-legend" hidden><span><i class="guess-dot"></i>Your guess</span><span><i class="actual-dot"></i>Actual location</span></div>
       <div id="map-error" class="map-error" hidden role="alert">The map could not load. Check your connection, then <button id="retry-map" type="button">try again</button>.</div>
       <div class="map-tip" id="map-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Click to place a pin</div>
     </section>
@@ -63,7 +63,7 @@
       <div id="share-fallback" hidden><label for="share-text">Your score</label><textarea id="share-text" readonly rows="5" spellcheck="false"></textarea></div>
       <button type="button" id="close-results" class="secondary">Done</button>
       <button type="button" id="other-city" class="secondary">Try Boston</button>
-      <p class="receipt-foot">New bars at midnight Eastern.</p>
+      <p class="receipt-foot">New places at midnight Eastern.</p>
     </div>
   </dialog>
   <div class="sr-only" role="status" id="announcement"></div>

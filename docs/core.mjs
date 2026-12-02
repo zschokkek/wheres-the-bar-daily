@@ -29,11 +29,14 @@ export function scoreForDistance(distance,date=dailyDate()){
   const decayMeters=date>=SCORING_UPDATE_DATE?800:1600;
   return Math.round(100*Math.exp(-Math.max(0,distance-100)/decayMeters));
 }
+export const ROTATION_START_DATE='2026-12-03';
 export function dailyBars(bars,city,date=dailyDate()){
-  // Stable IDs and a city/date seed make the order identical on every device.
+  // A shared shuffled deck gives everyone five new places each day.
   const pool=bars.filter(b=>b.city===city&&(!b.availableFrom||b.availableFrom<=date)).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+  const rotating=date>=ROTATION_START_DATE;
+  const seedText=rotating?`rotation-v1|${city}|${ROTATION_START_DATE}`:`daily-v1|${city}|${date}`;
   let seed=2166136261;
-  for(const char of `daily-v1|${city}|${date}`)seed=Math.imul(seed^char.charCodeAt(0),16777619);
+  for(const char of seedText)seed=Math.imul(seed^char.charCodeAt(0),16777619);
   const random=()=>{
     let value=seed+=0x6D2B79F5;
     value=Math.imul(value^value>>>15,value|1);
@@ -41,6 +44,10 @@ export function dailyBars(bars,city,date=dailyDate()){
     return ((value^value>>>14)>>>0)/4294967296;
   };
   for(let i=pool.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
-  return pool.slice(0,ROUNDS).map(b=>b.id);
+  if(!rotating)return pool.slice(0,ROUNDS).map(b=>b.id);
+  if(pool.length<ROUNDS)throw new Error('Not enough places for a daily game');
+  const day=Math.floor((Date.parse(`${date}T00:00:00Z`)-Date.parse(`${ROTATION_START_DATE}T00:00:00Z`))/86400000);
+  const start=(day*ROUNDS)%pool.length;
+  return Array.from({length:ROUNDS},(_,i)=>pool[(start+i)%pool.length].id);
 }
 export function distanceLabel(meters){return meters<1000?`${Math.round(meters)} m`:`${(meters/1000).toFixed(1)} km`;}
