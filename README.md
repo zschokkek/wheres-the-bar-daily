@@ -1,49 +1,59 @@
 # Where’s the bar?
 
-A small daily map guessing game for NYC and the Boston area, including Cambridge, Somerville, and Brookline. Everyone gets the same five bars or restaurants in the same order for each city, one guess per round. New challenges arrive at midnight Eastern (America/New_York), including daylight-saving changes.
+Five daily map guesses, now across eight US cities: New York City, Boston, Chicago, Los Angeles, San Francisco, Washington DC, Seattle and Austin. Boston includes Cambridge, Somerville and Brookline. The design stays plain: choose a city, read a place name, guess on the map.
 
-[Play NYC](https://zschokkek.github.io/wheres-the-bar-daily/?city=nyc) · [Play Boston](https://zschokkek.github.io/wheres-the-bar-daily/?city=boston)
+[Play the bar game](https://zschokkek.github.io/wheres-the-bar-daily/) · [Try bars + restaurants](https://zschokkek.github.io/wheres-the-bar-daily/test/) · [Original NYC/Boston game](https://zschokkek.github.io/wheres-the-bar-daily/classic/)
 
-## Run locally
+## Two builds
+
+- Main: 150 bars per city, five per day, with no repeats in any rolling 30-day window.
+- Restaurant test (`/test/`): the same 150-bar catalog plus 50 restaurants per city. Every challenge has three bars and two restaurants, with no repeats in any rolling 25-day window. Its scores and daily selection are separate from the main game.
+
+Everyone gets the same places in the same order for a given city, date and build. Challenges reset at midnight Eastern, including daylight saving changes. Fixed, deterministically shuffled category decks advance daily from December 11, 2026; bar decks cycle after 30 days in the main game, and the mixed decks after 50 days (bars) and 25 days (restaurants). Catalog order does not affect selection. The static app uses the device clock.
+
+The original game remains under `/classic/`, using the original data, rules and localStorage keys. Old saved attempts are preserved there. New attempts use separate keys by catalog version, mode, city and date. No accounts or shared leaderboard; blocking localStorage limits saving to the current tab.
+
+## Play and scoring
+
+Click to place a pin, then press Guess. Holding the left mouse button or a finger still for 650 ms places and submits the guess. Releasing early does not submit, and dragging pans. Keyboard players can focus the map, pan with arrows, zoom with +/- and press Enter to place a center pin, then use Guess.
+
+Each round is 0–100. Within 100 meters is perfect; beyond that, `round(100 * exp(-(meters - 100) / 800))`. That gives about 61 points at 500 m, 32 at 1 km and 9 at 2 km. Rounds are weighted ×1, ×1, ×2, ×3, ×3, for a maximum of 1,000.
+
+Copy score shares the city, date, build, weighted total, five colored squares and a playable link, without answers. Devices supporting native sharing also show Share. If clipboard access is unavailable, selectable text appears. Refreshing, changing cities, or returning from another tab preserves progress; a new day starts a new challenge.
+
+## Run and test
 
 ```sh
 python3 -m http.server 4173 --directory docs
-```
-
-Open http://localhost:4173. No install or build step. The map requires internet access and a browser with WebGL.
-
-## Edit
-
-- `docs/bars.json`: 100 places per city, venue types, addresses, coordinates, and source links.
-- `docs/app.mjs`: map and five-round game flow.
-- `docs/core.mjs`: distance, scoring, Eastern dates, and deterministic daily selection.
-- `docs/hold.mjs`: hold-to-guess gesture, with early-release and drag cancellation.
-- `docs/style.css`: plain responsive layout.
-
-Scores run from 0 to 100 per round. A guess within 100 meters earns 100; after that the score falls exponentially with distance. Starting with the December 1, 2026 challenge, the decay distance is 800 meters: about 61 points at 500 m, 32 at 1 km, and 9 at 2 km. Earlier challenges retain the previous 1,600-meter curve so existing results remain comparable. Rounds are weighted ×1, ×1, ×2, ×3, ×3, for a maximum of 1,000, matching [MapTap’s round weights](https://maptap.gg/faq). Progress and completed scores are saved in localStorage by city and Eastern calendar date, so refreshing or switching cities preserves that day’s attempt. If storage is blocked, progress lasts for the current page only. There are no accounts or shared leaderboards.
-
-Starting December 3, 2026, daily selection advances five places through a shared, deterministically shuffled 100-place deck for each city. Every rolling 20-day window covers the full deck with no repeats, including across cycle boundaries. The fixed order repeats after 20 days. Earlier challenges retain the previous city/date seed. Stable venue IDs and Eastern dates give everyone the same five places in the same order regardless of their device’s time zone. The static app uses the device clock and schedules the next Eastern midnight; it also checks the date when returning to the page or placing a guess. Completed games can be reviewed until the next challenge, without rerolling the places.
-
-Hold the left mouse button (or a finger) still on the map for 650 ms to place and submit a guess. A short click only places a pin; dragging pans without guessing. The Guess button remains available.
-
-After five rounds, Copy score copies the city, challenge date, weighted total, five round-color squares, and a link to play. It never includes the bar names or locations. Supported devices also show a Share button for the native share sheet. If clipboard access is blocked, selectable score text appears instead.
-
-## Data and map
-
-100 NYC places and 100 Boston-area places, mixing bars and restaurants. Boston has 40 in Boston, 25 in Cambridge, 20 in Somerville, and 15 in Brookline. The expanded catalog and no-repeat rotation begin December 3, 2026 at midnight Eastern; all earlier challenges and saved progress keep their original answers. Distinct branches have location labels in their prompts.
-
-The December 2 catalog expansion uses [NYC DOHMH restaurant inspection records](https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j), [Boston active food establishment licenses](https://data.boston.gov/dataset/active-food-establishment-licenses), [Cambridge food establishment permits](https://data.cambridgema.gov/Inspectional-Services/Food-Establishment-Permits/iect-ma2e), and the [City of Somerville business directory](https://cos-explore.somervillema.gov/explore-somerville/). These public municipal records supply names, addresses, and coordinates; the selection is curated, not a full directory. Brookline addresses come from the venues’ own sites, with coordinates from the US Census geocoder. Catalog entries retain source links, source identifiers where available, and the date checked. License/inspection listings are a dated snapshot, not a guarantee of current opening hours or operation.
-
-The original 43 entries retain their November 28/30 venue website checks and NYC Planning / US Census address points. The 100-meter scoring allowance accounts for address interpolation and building entrances. Each revealed address links to its source.
-
-Map data © OpenStreetMap contributors, rendered with Leaflet 1.9.4, MapLibre GL JS 5.24.0 and the MapLibre Leaflet adapter 0.1.4. Tiles and base style from OpenFreeMap / OpenMapTiles. Business labels are excluded from the map. Street and water labels remain. Vendored libraries retain their own licenses.
-
-## Test
-
-```sh
 npm test
 ```
 
+Open http://localhost:4173. No install or build step. The map needs internet and WebGL. Tests cover all catalogs, deterministic daily selection, repeat-free windows, date/DST boundaries, storage isolation, score restoration, hold/drag behavior, share links and legacy rules.
+
+## Edit
+
+- `docs/cities.mjs`: city IDs, labels, coverage and catalog version.
+- `docs/data/2026-12-11/*.json`: one 200-place catalog per city, including stable IDs, categories, addresses, coordinates and source links.
+- `docs/core.mjs`: Eastern dates, decks, distance and scoring.
+- `docs/session.mjs`: versioned save keys and validation of saved attempts.
+- `docs/app.mjs`: map, city switching and five-round flow, shared by both builds.
+- `docs/test/index.html`: the test entry point, selecting `data-mode="mixed"`.
+- `docs/hold.mjs` / `docs/share.mjs`: gestures and spoiler-free score sharing.
+- `docs/style.css`: responsive layout.
+- `docs/classic/`: frozen original game; shared vendored map assets live one directory up.
+
+To add a city, curate a catalog with 150 distinct bars and 50 distinct restaurants, add city configuration and selector options to both entry pages, and extend geographic validation in `game.test.mjs`. Every place needs `{id, city, name, kind, address, lat, lng, source}`. IDs must remain stable, coordinates must come from a source, and a missing street address must not be invented. Check branches, duplicate map objects, city boundaries and known closures. Preserve per-record attribution and update the data credits.
+
+Do not silently edit an in-use catalog: it could change the daily answer for someone already playing. Publish a new versioned catalog and deliberately update the version/epoch, preserving the previous build when retaining old attempts is necessary. Keep the main and test HTML structure synchronized.
+
+## Data and map
+
+1,600 places total: 1,200 bars and 400 restaurants. [Data downloads, city coverage and credits](https://zschokkek.github.io/wheres-the-bar-daily/data-sources.html) are published with the game. Review date: December 11, 2026. This is a curated public-data snapshot, not a live business directory; source listings can lag closures and relocations. The 100-meter scoring allowance accommodates address/parcel coordinates.
+
+Venue and map data © OpenStreetMap contributors. OSM-derived catalogs are distributed under ODbL 1.0; see `docs/data/LICENSE.txt`. NYC/Boston also use municipal and original venue sources. Chicago, LA, SF and DC entries were corroborated against municipal business/license records where available (200/200, 115/200, 182/200 and 174/200 respectively). Seattle and Austin use OSM with closure spot-checks. All final catalogs retain exact source URLs. No descriptions or reviews were copied.
+
+Map tiles and style: OpenFreeMap / OpenMapTiles. Rendering: Leaflet 1.9.4, MapLibre GL JS 5.24.0 and the MapLibre Leaflet adapter 0.1.4. Business labels are removed; street and water labels remain. Vendored libraries retain their own licenses.
+
 ## Hosting
 
-GitHub Pages serves the `docs/` directory on `main`. Push changes to update the site.
+GitHub Pages serves `docs/` from `main`. No build workflow is required; `.nojekyll` keeps ES modules and versioned data paths intact. Push to deploy. If a Pages run becomes stuck, request a fresh Pages build via the GitHub API instead of repeatedly rerunning the old Actions job.

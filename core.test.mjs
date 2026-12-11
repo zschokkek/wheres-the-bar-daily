@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {distanceMeters,scoreForDistance,dailyBars,dailyDate,nextDailyReset,ROUNDS,ROUND_WEIGHTS,totalPoints,weightedPoints,ROTATION_START_DATE} from './docs/core.mjs';
-const bars=JSON.parse(await readFile(new URL('./docs/bars.json',import.meta.url)));
+import {distanceMeters,scoreForDistance,dailyBars,dailyDate,nextDailyReset,ROUNDS,ROUND_WEIGHTS,totalPoints,weightedPoints,ROTATION_START_DATE} from './docs/classic/core.mjs';
+const bars=JSON.parse(await readFile(new URL('./docs/classic/bars.json',import.meta.url)));
 test('great-circle distance agrees with independent city distance and is symmetric',()=>{
  const ny={lat:40.7128,lng:-74.006},bos={lat:42.3601,lng:-71.0589};
  const d=distanceMeters(ny,bos);assert.ok(d>305000&&d<307000);assert.equal(d,distanceMeters(bos,ny));assert.equal(distanceMeters(ny,ny),0);

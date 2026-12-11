@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {scoreShareText} from './docs/share.mjs';
+import {scoreShareText} from './docs/classic/share.mjs';
 
 test('shared score uses weighted total, challenge date, and city link without answers',()=>{
   const text=scoreShareText({city:'boston',date:'2026-11-28',results:[100,80,60,40,0].map(score=>({score,name:'SECRET BAR',guess:{lat:42,lng:-71}}))},'https://example.com/game/?city=nyc&debug=1#map');

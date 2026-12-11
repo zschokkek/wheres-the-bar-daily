@@ -1,0 +1,14 @@
+Venue data attribution and license notice
+Catalog edition: 2026-12-11
+
+OpenStreetMap-derived venue databases: © OpenStreetMap contributors.
+These databases are made available under the Open Data Commons Open Database License (ODbL) v1.0:
+https://opendatacommons.org/licenses/odbl/1-0/
+https://www.openstreetmap.org/copyright
+
+The final machine-readable catalogs are available in this directory under 2026-12-11/ and at https://zschokkek.github.io/wheres-the-bar-daily/data-sources.html.
+Preserve attribution, source links and this notice with redistributions. The database license does not relicense application code or third-party map libraries.
+
+Municipal sources retain their respective source terms: NYC DOHMH, Boston (Open Data Commons PDDL), Cambridge, Somerville, Chicago, Los Angeles, San Francisco and Washington DC. Original records also include venue websites, NYC Planning and US Census address points. Per-record source/sourceId fields identify provenance. See ../data-sources.html (or /data-sources.html on the website) for credits.
+
+The catalog review date is not a guarantee that each venue remains open. Points may represent address interpolation, a parcel, a mapped node or the center of an OSM way. No business descriptions, photos or reviews are included.

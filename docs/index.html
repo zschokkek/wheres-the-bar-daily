@@ -4,68 +4,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="A daily bar and restaurant guessing game for NYC and the Boston area. 100 places per city, five rounds a day, and no repeats for 20 days.">
-  <title>Where’s the bar? — NYC + Boston</title>
+  <meta name="description" content="Five bars. One city. How well do you know your way around? Play the same daily map challenge across eight US cities.">
+  <title>Where’s the bar? — Daily city guessing game</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/leaflet.css">
   <link rel="stylesheet" href="assets/maplibre-gl.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261211b">
   <script src="assets/leaflet.js" defer></script>
   <script src="assets/maplibre-gl.js" defer></script>
   <script src="assets/leaflet-maplibre-gl.js" defer></script>
-  <script type="module" src="app.mjs"></script>
+  <script type="module" src="app.mjs?v=20261211b"></script>
 </head>
-<body>
+<body data-mode="bars">
   <header class="header">
-    <div class="brand" aria-label="Where’s the bar?">
-      <div class="wordmark">Where’s the bar?</div>
-      <div id="daily-label" class="daily-label">Daily challenge</div>
-    </div>
-    <nav class="city-switch" aria-label="Choose your city">
-      <button type="button" data-city="nyc" class="selected" aria-pressed="true">NYC</button>
-      <button type="button" data-city="boston" aria-pressed="false" title="Boston, Cambridge, Somerville &amp; Brookline">BOSTON</button>
-    </nav>
-    <div class="scoreboard"><span>TOTAL SCORE</span><strong id="total-score">0<span> / 1,000</span></strong></div>
+    <div class="brand"><a id="brand-link" class="wordmark" href="./">Where’s the bar?</a><p id="daily-label">Five bars. One city.</p></div>
+    <div class="city-control"><label for="city-select">CITY</label><select id="city-select" aria-label="Choose a city"><option value="nyc">New York City</option><option value="boston">Boston</option><option value="chicago">Chicago</option><option value="la">Los Angeles</option><option value="sf">San Francisco</option><option value="dc">Washington, DC</option><option value="seattle">Seattle</option><option value="austin">Austin</option></select></div>
   </header>
+  <div id="test-banner" class="test-banner" hidden><span>Restaurant test · 3 bars + 2 restaurants</span><a id="main-link" href="../">Play bars only</a></div>
   <main class="game">
     <section class="prompt" aria-label="Current round">
-      <div class="round-meta"><span id="round-label">ROUND 1 OF 5</span><div id="progress" class="progress" aria-label="Round progress"></div></div>
-      <div class="bar-prompt"><span class="prompt-intro">okay, where’s</span><h1 id="bar-name">Finding a place…</h1><span class="big-question" aria-hidden="true">?</span></div>
-      <p id="round-instruction">Click to place a pin, or hold to guess.</p>
+      <div class="round-row"><div><span id="round-label">Round 1 of 5</span><div id="progress" class="progress" aria-label="Round progress"></div></div><div class="scoreboard"><span>TOTAL</span><strong id="total-score">0 <span>/ 1,000</span></strong></div></div>
+      <div class="question"><p id="place-kind">Find this bar</p><h1 id="bar-name">Loading today’s game…</h1><p id="round-instruction">Click to place a pin, or hold to guess.</p></div>
     </section>
     <section class="map-frame" aria-label="Guess the location">
-      <div id="map" role="application" aria-label="Interactive location guessing map. Use arrow keys to pan, plus or minus to zoom, and Enter to place a pin at the center." tabindex="0"></div>
+      <div id="map" role="application" aria-label="Location guessing map. Arrow keys pan; plus and minus zoom. Enter places a pin at the center." tabindex="0"></div>
+      <div class="map-badge"><span id="city-label">New York City</span></div>
+      <button type="button" id="reset-map" class="map-home" aria-label="Show the whole city" title="Show the whole city"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg></button>
       <div id="hold-indicator" class="hold-indicator" hidden aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="hold-track" cx="22" cy="22" r="18"/><circle class="hold-progress" cx="22" cy="22" r="18" pathLength="100"/></svg></div>
-      <div class="map-badge"><span class="map-dot"></span><span id="city-label">NEW YORK CITY</span></div>
-      <button type="button" id="reset-map" class="map-home" aria-label="Show the whole city" title="Show the whole city"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg></button>
-      <div class="map-legend" id="map-legend" hidden><span><i class="guess-dot"></i>Your guess</span><span><i class="actual-dot"></i>Actual location</span></div>
-      <div id="map-error" class="map-error" hidden role="alert">The map could not load. Check your connection, then <button id="retry-map" type="button">try again</button>.</div>
-      <div class="map-tip" id="map-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Click to place a pin</div>
+      <div id="map-legend" class="map-legend" hidden><span><i class="guess-dot"></i>Your guess</span><span><i class="answer-dot"></i>Actual location</span></div>
+      <div id="loading-message" class="map-message" role="status">Loading city…</div>
+      <div id="map-error" class="map-message" hidden role="alert"><p id="error-copy">The map couldn’t load. Check your connection.</p><button id="retry-map" type="button">Try again</button></div>
     </section>
-    <section class="action-row" aria-live="polite" aria-atomic="true">
-      <div id="action-copy" class="action-copy"><strong>Where is it?</strong><span>Zoom in, then click or hold the map.</span></div>
-      <button type="button" id="guess-button" class="primary" disabled>Guess</button>
-    </section>
+    <section class="action-row" aria-live="polite" aria-atomic="true"><div id="action-copy"><strong>Where is it?</strong><span>Zoom in and drop your pin.</span></div><button type="button" id="guess-button" class="primary" disabled>Guess</button></section>
+    <footer class="game-footer"><span id="catalog-summary">A new challenge every day</span><nav aria-label="Game information"><button id="help-button" type="button" class="text-button">How to play</button><a id="experiment-link" href="test/">Try restaurants</a><a href="data-sources.html" id="data-link">Place data</a></nav></footer>
   </main>
-
-  <dialog id="results-dialog" aria-labelledby="results-title">
-    <div class="receipt">
-      <div class="receipt-top">FIVE ROUNDS</div>
-      <h2 id="results-title">Final score</h2>
-      <div class="final-score" id="final-score">0</div><p class="out-of">OUT OF 1,000</p>
-      <p id="verdict" class="verdict"></p>
-      <div id="results-list" class="results-list"></div>
-      <div class="share-actions">
-        <button type="button" id="copy-score" class="primary">Copy score</button>
-        <button type="button" id="share-score" class="secondary" hidden>Share</button>
-      </div>
-      <p id="share-status" class="share-status" role="status"></p>
-      <div id="share-fallback" hidden><label for="share-text">Your score</label><textarea id="share-text" readonly rows="5" spellcheck="false"></textarea></div>
-      <button type="button" id="close-results" class="secondary">Done</button>
-      <button type="button" id="other-city" class="secondary">Try Boston</button>
-      <p class="receipt-foot">New places at midnight Eastern.</p>
-    </div>
-  </dialog>
+  <dialog id="results-dialog" aria-labelledby="results-title"><div class="dialog-inner"><p id="results-date" class="eyebrow"></p><h2 id="results-title">That’s your five.</h2><p class="final-total"><strong id="final-score">0</strong><span> / 1,000</span></p><p id="results-mode" class="muted"></p><div id="results-list" class="results-list"></div><div class="share-actions"><button type="button" id="copy-score" class="primary">Copy score</button><button type="button" id="share-score" class="secondary" hidden>Share</button></div><p id="share-status" role="status"></p><div id="share-fallback" hidden><label for="share-text">Your score</label><textarea id="share-text" readonly rows="5" spellcheck="false"></textarea></div><div class="result-actions"><button id="close-results" class="secondary" type="button">Review map</button><button id="other-city" class="secondary" type="button">Another city</button></div><p class="reset-note">Next daily challenge at midnight Eastern.</p></div></dialog>
+  <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-inner"><h2 id="help-title">Five places. How close?</h2><ol><li>Pick a city. Everyone gets the same five places each day.</li><li>Click the map to place a pin, then hit <strong>Guess</strong>. Or hold still on the map to submit.</li><li>Each round earns up to <strong>100 points</strong>. Rounds are weighted <strong>×1, ×1, ×2, ×3, ×3</strong> for a total of 1,000.</li><li>Get within 100 meters for a perfect round. Points fall quickly as you get farther away.</li></ol><p id="help-mode" class="muted"></p><p class="muted">Your daily progress saves on this device. New challenges arrive at midnight Eastern.</p><button type="button" id="close-help" class="primary">Got it</button><a id="classic-link" class="classic-link" href="classic/">Open the original NYC + Boston game</a></div></dialog>
   <div class="sr-only" role="status" id="announcement"></div>
   <noscript>This game needs JavaScript to run the map. Please enable it and reload.</noscript>
 </body>
