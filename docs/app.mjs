@@ -1,8 +1,8 @@
-import {ROUNDS,ROUND_WEIGHTS,MAX_SCORE,weightedPoints,totalPoints,distanceMeters,scoreForDistance,dailyDate,dailyDateLabel,nextDailyReset,distanceLabel,catalogStats,catalogBounds} from './core.mjs?v=20261211b';
-import {CITIES,CATALOG_VERSION,cityById,normalizeCity,playURL} from './cities.mjs?v=20261211b';
-import {freshState,restoreState,storageKey,validPoint} from './session.mjs?v=20261211b';
-import {HOLD_MS,createHoldGesture} from './hold.mjs?v=20261211b';
-import {scoreShareText} from './share.mjs?v=20261211b';
+import {ROUNDS,ROUND_WEIGHTS,MAX_SCORE,weightedPoints,totalPoints,distanceMeters,scoreForDistance,dailyDate,dailyDateLabel,nextDailyReset,distanceLabel,catalogStats,catalogBounds} from './core.mjs?v=20261211c';
+import {CITIES,CATALOG_VERSION,cityById,normalizeCity,playURL} from './cities.mjs?v=20261211c';
+import {freshState,restoreState,storageKey,validPoint} from './session.mjs?v=20261211c';
+import {HOLD_MS,createHoldGesture} from './hold.mjs?v=20261211c';
+import {scoreShareText} from './share.mjs?v=20261211c';
 const $=selector=>document.querySelector(selector);
 const mode=document.body.dataset.mode==='mixed'?'mixed':'bars';
 const rootURL=new URL('./',import.meta.url);
@@ -49,8 +49,13 @@ function setCityMap(){
 function renderLabels(){
  if(!state||!labelsLayer)return;labelsLayer.clearLayers();
  if(map.getZoom()>=15)return;
+ const occupied=[];
  for(const [lat,lng,name] of cityById(state.city).labels){
-  L.marker([lat,lng],{interactive:false,keyboard:false,icon:L.divIcon({className:'place-label',html:escapeHTML(name),iconSize:[180,22],iconAnchor:[90,11]})}).addTo(labelsLayer);
+  const point=map.latLngToContainerPoint([lat,lng]),width=name.length*7+12;
+  const box={left:point.x-width/2,right:point.x+width/2,top:point.y-12,bottom:point.y+12};
+  if(occupied.some(other=>box.left<other.right&&box.right>other.left&&box.top<other.bottom&&box.bottom>other.top))continue;
+  occupied.push(box);
+  L.marker([lat,lng],{interactive:false,keyboard:false,icon:L.divIcon({className:'place-label',html:escapeHTML(name),iconSize:[width,22],iconAnchor:[width/2,11]})}).addTo(labelsLayer);
  }
 }
 function drawGuess(point,draggable){

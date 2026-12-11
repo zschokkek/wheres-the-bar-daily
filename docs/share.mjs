@@ -1,5 +1,5 @@
-import {ROUNDS,MAX_SCORE,totalPoints} from './core.mjs?v=20261211b';
-import {cityById,playURL} from './cities.mjs?v=20261211b';
+import {ROUNDS,MAX_SCORE,totalPoints} from './core.mjs?v=20261211c';
+import {cityById,playURL} from './cities.mjs?v=20261211c';
 export function scoreShareText({city,date,mode='bars',results},href){
   if(results.length!==ROUNDS||!cityById(city))return '';
   const label=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'}).format(new Date(`${date}T12:00:00Z`));

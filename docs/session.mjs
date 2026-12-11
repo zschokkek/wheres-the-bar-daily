@@ -1,5 +1,5 @@
-import {ROUNDS,dailyPlaces,distanceMeters,scoreForDistance} from './core.mjs?v=20261211b';
-import {CATALOG_VERSION} from './cities.mjs?v=20261211b';
+import {ROUNDS,dailyPlaces,distanceMeters,scoreForDistance} from './core.mjs?v=20261211c';
+import {CATALOG_VERSION} from './cities.mjs?v=20261211c';
 export const storageKey=(city,date,mode)=>`wheres-the-bar:daily:v3:${CATALOG_VERSION}:${mode}:${city}:${date}`;
 export const validPoint=p=>p&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&p.lat>=-90&&p.lat<=90&&p.lng>=-180&&p.lng<=180;
 export function freshState(places,city,date,mode){return {city,date,mode,ids:dailyPlaces(places,city,date,mode,CATALOG_VERSION),round:0,phase:'guess',guess:null,results:[]};}
